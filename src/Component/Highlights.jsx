@@ -1,0 +1,55 @@
+import React from 'react'
+import {useMediaQuery} from "react-responsive";
+import {useGSAP} from "@gsap/react";
+import gsap from "gsap";
+
+const Highlights = () => {
+    const isMobile = useMediaQuery({query: '(max-width: 1024px)'});
+
+    useGSAP(()=>{
+        gsap.to(['.left-column', '.right-column'], {
+            scrollTrigger:{
+                trigger:'#highlights',
+                start: isMobile ? 'bottom bottom' : 'top center'
+            },
+            y:0,
+            opacity:1,
+            stagger: 0.5,
+            duration:1,
+            ease:'power1.inOut'
+        })
+    })
+    return (
+       <section id="highlights">
+           <h2>There's never been a better time to upgrade</h2>
+            <h3>Here's what you get with the new Macbook Pro</h3>
+
+           <div className='masonry'>
+               <div className='left-column'>
+                   <div className='apple-gradient'>
+                       <img src='/laptop.png' alt='laptop' />
+                       <p>Fly through demanding test up to 9.8x faster</p>
+                   </div>
+
+                   <div>
+                       <img src='/sun.png' alt='sun' />
+                       <p>Liquid HDR</p>
+                   </div>
+               </div>
+
+               <div className='right-column'>
+                   <div className='apple-gradient'>
+                       <img src='/ai.png' alt='ai' />
+                       <p>Apple Intiligence</p>
+                   </div>
+
+                   <div>
+                       <img src='/battery.png' alt='battery' />
+                       <p className='text-dark-100'>Up to 24 Hours in total</p>
+                   </div>
+               </div>
+           </div>
+       </section>
+    )
+}
+export default Highlights
